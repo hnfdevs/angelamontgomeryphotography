@@ -35,7 +35,7 @@ function feature(direction){
   const [name,theme,description]=slides[slide];
   $('feature').src=name+'.jpg';
   $('feature').alt=description;
-  $('caption').textContent='0'+(slide+1)+'　 /　03　　'+theme;
+  $('caption').textContent=theme;
 }
 $('back').onclick=()=>feature(-1);
 $('forward').onclick=()=>feature(1);
@@ -80,8 +80,11 @@ viewer.ontouchend=e=>{
 
 const form=$('request'), fields=form.elements;
 const zone='America/Chicago';
-const localClock=new Intl.DateTimeFormat('sv-SE',{timeZone:zone,dateStyle:'short',timeStyle:'short'});
-const local=d=>localClock.format(d).replace(' ','T');
+const localClock=new Intl.DateTimeFormat('en-US',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function local(d) {
+  const p=Object.fromEntries(localClock.formatToParts(d).map(t=>[t.type,t.value]));
+  return p.year+'-'+p.month+'-'+p.day+'T'+p.hour+':'+p.minute;
+}
 fields.date.min=local(new Date()).slice(0,10);
 function update(){
   const question=fields.session.value==='General question';
@@ -154,3 +157,7 @@ $('copy').onclick=async()=>{
   try{await navigator.clipboard.writeText($('draft').textContent);$('copy').textContent='Copied'}
   catch{window.getSelection().selectAllChildren($('draft'));$('copy').textContent='Use Copy on selected text'}
 };
+
+$('filters').hidden=false;
+document.querySelector('figcaption').hidden=false;
+form.hidden=false;
