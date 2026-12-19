@@ -40,8 +40,8 @@ figcaption button:hover,dialog button:hover{color:var(--ink);background:white;op
 #grid button:hover{opacity:1}#grid button:hover img{transform:scale(1.04)}
 #grid button:nth-child(4),#grid button:nth-child(5),#grid button:nth-child(6){aspect-ratio:1.5}
 #grid button:last-child:nth-child(3n + 1){grid-column:1/-1;aspect-ratio:2}
-.dark,footer{background:var(--olive);color:var(--paper)}
-.dark em,.dark .label,article small{color:#ecd0ad}
+#sessions,footer{background:var(--olive);color:var(--paper)}
+#sessions em,#sessions .label,#sessions article small{color:#ecd0ad}
 .plans{gap:4vw}article{border-block:1px solid #ffffff50;padding:30px 0;display:flex;flex-direction:column}
 h3{font-size:clamp(31px,2.85vw,60px);margin:18px 0}
 article p,ul{color:#f1ede5;font-size:15px}ul{padding-left:18px;margin:0 0 32px}
